@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js form validation</title>
+    <style>
+        :root{
+            --mycolor:red;
+        }
+        span{
+            color:var(--mycolor)
+        }
+    </style>
+</head>
+<body>
+    <h2>Form Validation</h2>
+    <form onsubmit="return formValidation()">
+        <label for="name">Name:</label>
+        <input id="name" type="text" placeholder="Enter your name">
+        <span id="nameError"></span>
+        <label for="email">Email:</label>
+        <input id="email" type="email" placeholder="Enter your email">
+        <span id="emailError"></span>
+         <label for="phone">Phone:</label>
+        <input id="phone" type="tel" placeholder="Enter your phone" pattern="[0-9]{10}">
+        <span id="phoneerror"></span>
+         <label for="genter">genter:</label>
+        <input name="genter" type="radio" value="Male" >Male
+        <input name="genter" type="radio" value="Male" >female
+        <input name="genter" type="radio" value="other" >female
+         <span id="genterError"></span>
+         <label for="skill">Skill:</label>
+        <input type="checkbox" value="Html">Html
+        <input type="checkbox" value="css">css  
+        <input type="checkbox" value="css">js   
+        <label for="country">Country:</label>
+        <select>
+            <option value="">---select---</option>
+            <option value="India">India</option>
+            <option value="USA">USA</option>
+        </select>
+        <button>submit</button>
+         
+    </form>
+    <script>
+        function formValidation(){
+            let name=document.getElementById("name").value.trim();
+            if(name===""){
+                document.getElementById("nameError").innerHTML="name is required";
+                return false;
+            }
+            else{
+                document.getElementById("nameError").innerHTML=""
+            }
+            let email=document.getElementById("email").value.trim();
+            if(email===""){
+                document.getElementById("emailError").innerHTML="email require";
+                return false;
+            }
+            else{
+                 document.getElementById("emailError").innerHTML=""
+            }
+            let phone=document.getElementById("phone").value.trim();
+            if(phone==""){
+                document.getElementById("phoneerror").innerHTML="phone number must";
+                return false
+            }
+            else{
+                document.getElementById("phoneerror").innerHTML=""
+            }
+           let genter = document.querySelector('input[name="genter"]:checked');
+
+      if (!genter) {
+    document.getElementById("genterError").innerHTML = "Select gender";
+    return false;
+    } else {
+    document.getElementById("genterError").innerHTML = "";
+}
+
+        }
+    </script>
+    
+</body>
+</html>
